@@ -1067,3 +1067,13 @@ b, strong { font-weight: 600; }
 .page-lead { text-align: left; }
 .page-lead, .page-hero .page-lead { margin-left: 0; margin-right: 0; }
 @media (min-width: 768px) { .page-lead { max-width: 40rem; margin-left: auto; margin-right: auto; } }
+
+/* v18: kompakterer Header auf dem Handy */
+@media (max-width: 767px) {
+  .site-header { padding-top: 6px; }
+  .nav { height: 42px; border-radius: 14px; }
+  .nav-logo img { height: 22px; }
+  .hero-v2 { padding-top: 60px; }
+  .page-hero { padding-top: 60px; }
+  .hero-sub { margin-bottom: 16px; }
+}
