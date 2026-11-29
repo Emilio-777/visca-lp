@@ -35,7 +35,7 @@ const routes = {
   '/api/booked': require('./api/booked'),
 };
 
-const PAGE_FILES = new Set(['/index.html', '/styles.css', '/app.js', '/config.js']);
+const PAGE_FILES = new Set(['/index.html', '/brand-check.html', '/danke.html', '/styles.css', '/app.js', '/config.js']);
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml',

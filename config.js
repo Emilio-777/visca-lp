@@ -1,20 +1,21 @@
 /*
  * Konfiguration der Landingpage (nur oeffentliche Werte, hier steht nie ein Schluessel).
  *
- *   formEndpoint   – Funktion, die das Formular entgegennimmt und den Kontakt in Brevo speichert.
- *                    Siehe api/lead.js. Der Brevo-Schluessel liegt nur serverseitig in .env.local
- *                    bzw. in den Umgebungsvariablen des Hostings.
+ *   formEndpoint   – Funktion, die das Formular entgegennimmt und den Kontakt in Brevo speichert (api/lead.js).
  *   bookedEndpoint – Funktion, die nach einer Calendly-Buchung den Status setzt (api/booked.js).
- *   formFormat     – "json" (application/json).
+ *   bookingPage    – Seite mit der Terminbuchung, auf die nach dem Formular weitergeleitet wird.
+ *   thanksPage     – Dankeseite nach einer echten Buchung.
+ *   vslVideo       – YouTube-ID des Mini-VSL. Solange leer, zeigt das Pop-up "Das Video folgt in Kuerze."
  *
- * TESTMODUS: Nur auf localhost/127.0.0.1 und nur ohne formEndpoint wird ein erfolgreicher Versand
- * simuliert (sichtbar als "Testmodus" gekennzeichnet). Mit ?fail=1 in der URL laesst sich der
- * Fehlerfall pruefen.
+ * TESTMODUS: Nur auf localhost/127.0.0.1 ohne API-Server wird ein erfolgreicher Versand simuliert.
+ * Mit ?fail=1 in der URL laesst sich der Fehlerfall pruefen.
  */
 window.VISCA_CONFIG = {
   formEndpoint: "/api/lead",
   bookedEndpoint: "/api/booked",
-  formFormat: "json",
+  bookingPage: "brand-check.html",
+  thanksPage: "danke.html",
+  vslVideo: "",
   calendlyUrl: "https://calendly.com/jannik-viscamarketing/30min",
   privacyUrl: "https://viscamarketing.com/rechtliches",
   localTestMode: true

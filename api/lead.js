@@ -62,7 +62,8 @@ function validate(body) {
   } catch (_) { /* ungueltig */ }
   if (!shopUrl) errors.shopUrl = 'invalid';
 
-  if (!BUDGETS.includes(budget)) errors.budget = 'invalid';
+  // Das Budget wird inzwischen bei der Calendly-Buchung abgefragt. Wird es mitgeschickt, muss es gueltig sein.
+  if (budget && !BUDGETS.includes(budget)) errors.budget = 'invalid';
   if (budget === 'Noch keins') {
     if (!PLANNED.includes(planned)) errors.plannedBudget = 'invalid';
   }
@@ -94,10 +95,10 @@ module.exports = async function handler(req, res) {
   const attributes = {
     [ATTR_FIRST]: first,
     SHOP_URL: value.shopUrl,
-    BUDGET: value.budget,
-    QUALIFIED: qualified,
     STATUS: 'Lead',
   };
+  // Budget und Qualifizierung nur setzen, wenn ein Budget mitgeschickt wurde (das LP-Formular fragt es nicht mehr ab)
+  if (value.budget) { attributes.BUDGET = value.budget; attributes.QUALIFIED = qualified; }
   if (last) attributes[ATTR_LAST] = last;
   if (value.plannedBudget) attributes.BUDGET_GEPLANT = value.plannedBudget;
 
