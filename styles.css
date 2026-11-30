@@ -1124,3 +1124,24 @@ b, strong { font-weight: 600; }
 .hero-sub { font-size: 11.5px; padding: 5px 12px; }
 .hero-sub.hero-alert { padding: 6px 13px; }
 .sticky-cta .btn-primary::after { display: none; animation: none; }
+
+/* v23: klare Hierarchie im Einstieg */
+.hero-v2 .h1 { color: #fff; font-weight: 500; }
+.hero-v2 .lead { color: rgba(255, 255, 255, .66); }
+.hero-v2 .lead b { color: #fff; font-weight: 600; }
+.micro-row { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 16px; }
+.mini-logos { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; }
+.mini-logos img { height: 20px; width: auto; max-width: 25%; object-fit: contain; opacity: .95; }
+.micro-row .micro-copy { display: block; text-align: center; white-space: nowrap; font-size: 12px; color: rgba(255, 255, 255, .6); }
+.micro-row .micro-copy b { display: inline; font-size: 12px; font-weight: 500; color: rgba(255, 255, 255, .85); }
+.micro-row .micro-copy i { font-style: normal; margin: 0 4px; opacity: .6; }
+.micro-row .micro-copy span { display: inline; }
+@media (min-width: 768px) { .micro-row { align-items: center; } .mini-logos { justify-content: center; gap: 28px; width: auto; } .mini-logos img { height: 24px; } }
+@media (max-width: 767px) {
+  .hero-v2 .h1 { font-size: clamp(1.9rem, 9.6vw, 2.5rem); line-height: 1.1; margin-bottom: 16px; }
+  .hero-v2 .lead { font-size: 15px; line-height: 1.55; margin-bottom: 10px; }
+  .lead-note { margin-bottom: 20px; font-size: 11.5px; }
+  .hero-sub { margin-bottom: 14px; }
+  .micro-row { margin-top: 16px; }
+}
+@media (max-width: 767px) { .mini-logos { gap: 10px; } .mini-logos img { height: 15px; max-width: none; flex: 0 1 auto; min-width: 0; } }
