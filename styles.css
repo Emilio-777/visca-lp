@@ -1148,3 +1148,17 @@ b, strong { font-weight: 600; }
 
 /* v24: Erklaertext und Zusatzzeile heller, gleiche Farbe */
 .hero-v2 .lead, .hero-v2 .lead-note, .lead-note { color: rgba(255, 255, 255, .86); }
+
+/* v25: Brands als weisse, leicht ueberlappende Chips, zentriert */
+.mini-logos { justify-content: center; gap: 0; width: 100%; }
+.mini-logos .ml { display: grid; place-items: center; flex: none; height: 36px; min-width: 78px; padding: 0 12px; margin-left: -12px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 2px #0a0d18, 0 3px 10px rgba(0, 0, 0, .4); }
+.mini-logos .ml:first-child { margin-left: 0; }
+.mini-logos .ml:not(:last-child) { padding-right: 18px; }
+.mini-logos .ml img { height: auto; width: auto; max-width: 46px; max-height: 16px; opacity: 1; object-fit: contain; }
+.micro-row { align-items: center; }
+@media (max-width: 767px) {
+  .hero-v2 .lead, .lead-note { text-align: center; }
+  .mini-logos .ml { height: 34px; min-width: 74px; padding: 0 11px; margin-left: -12px; }
+  .mini-logos .ml img { max-width: 42px; max-height: 15px; height: auto; }
+}
+.hero-v2 .lead-note, .lead-note { color: rgba(255, 255, 255, .74); }
