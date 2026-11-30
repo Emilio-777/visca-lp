@@ -1145,3 +1145,6 @@ b, strong { font-weight: 600; }
   .micro-row { margin-top: 16px; }
 }
 @media (max-width: 767px) { .mini-logos { gap: 10px; } .mini-logos img { height: 15px; max-width: none; flex: 0 1 auto; min-width: 0; } }
+
+/* v24: Erklaertext und Zusatzzeile heller, gleiche Farbe */
+.hero-v2 .lead, .hero-v2 .lead-note, .lead-note { color: rgba(255, 255, 255, .86); }
