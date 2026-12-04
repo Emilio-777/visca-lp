@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/logos/visca-logo-white.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.replace('no-js','js')</script>
   <script src="config.js"></script>
@@ -33,14 +33,13 @@
     <section class="hero hero-v2" id="hero">
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="container hero-center">
-        <p class="hero-sub hero-alert"><svg class="alert-bg" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb7a3c" stop-opacity=".45"/><stop offset="100%" stop-color="#fb7a3c" stop-opacity="0"/></linearGradient></defs><path class="ab-line" pathLength="1" d="M0,28 L14,25 L28,26 L44,19 L58,21 L74,12 L90,14 L104,6 L120,2" fill="none" stroke="#fb7a3c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path class="ab-fill" d="M0,28 L14,25 L28,26 L44,19 L58,21 L74,12 L90,14 L104,6 L120,2 L120,32 L0,32 Z" fill="url(#hsg)"/></svg><span>2026: Meta-CAC auf Rekordhoch</span></p>
-        <h1 class="h1"><span class="hl">Das System hinter</span> <span class="hl">dem <span class="text-gradient">profitabelsten</span></span> <span class="hl text-gradient">Neukundenkanal</span> <span class="hl">von SNOCKS</span></h1>
-        <p class="lead">Im <b>24-Seiten-Playbook</b> legen wir das Influencer-System offen, mit dem wachsende E-Com Brands gerade auf Scale profitabler Neukunden gewinnen als &uuml;ber jeden anderen Kanal.</p>
-        <p class="lead-note">Kostenlos &amp; zugeschnitten auf deinen Shop,<br>inkl. Potenzialanalyse &amp; Roadmap</p>
-        <a href="#anfrage" class="btn btn-primary btn-lg js-open-form">Mein Playbook erstellen lassen <span aria-hidden="true">&rarr;</span></a>
+        <div class="hero-visual"><svg class="hero-curve" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".5"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient><linearGradient id="hcs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path class="hc-fill" d="M0,150 C30,155 50,160 80,150 S130,118 160,124 S200,156 230,148 S280,108 312,106 S362,100 382,94 S420,38 452,36 S492,70 522,62 S572,28 600,18 L600,200 L0,200 Z" fill="url(#hcg)"/><path class="hc-line" pathLength="1" d="M0,150 C30,155 50,160 80,150 S130,118 160,124 S200,156 230,148 S280,108 312,106 S362,100 382,94 S420,38 452,36 S492,70 522,62 S572,28 600,18" fill="none" stroke="url(#hcs)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><img src="assets/playbook/hero-playbook.webp" alt="Das VISCA Influencer-Playbook: Cover und drei Innenseiten" width="2000" height="1500" fetchpriority="high"></div>
+        <h1 class="h1">Wie du Influencer <span class="hl-hi"><span class="nw">von 10k</span> <span class="nw">auf &gt;1&nbsp;Mio.&nbsp;&euro;</span></span> skalierst: Das System aus <span class="nw">35+ Brands</span></h1>
+        <p class="lead">Im kostenfreien <b>24-Seiten-Playbook</b> legen wir dir das SNOCKS-System offen, übertragen <b>auf deinen Shop</b>: wie du Top-Performer findest, profitabel buchst und deinen Spend monatlich hochf&auml;hrst.</p>
+        <a href="#anfrage" class="btn btn-primary btn-lg js-open-form">Playbook kostenlos erstellen lassen <span aria-hidden="true">&rarr;</span></a>
         <div class="micro-row">
           <span class="mini-logos" aria-label="Unter anderem: SNOCKS, Doonails, GOT BAG, feels.like"><span class="ml"><img src="assets/logos/color/snocks.png" alt="SNOCKS"></span><span class="ml"><img src="assets/logos/color/doonails.png" alt="Doonails"></span><span class="ml"><img src="assets/logos/color/gotbag.png" alt="GOT BAG"></span><span class="ml"><img src="assets/logos/color/feelslike.png" alt="feels.like"></span></span>
-          <p class="micro-copy"><b>Erfolgreich bei 35+ Brands</b> <i aria-hidden="true">&middot;</i> <span>Individuelles PDF</span></p>
+          <p class="micro-copy">Individuelles PDF &middot; Erfolgreich bei 35+ D2C-Brands in DACH</p>
         </div>
 
         <!-- Mini-VSL: Platzhalter-Thumbnail. Echtes Thumbnail spaeter als <img> in .vsl-thumb einsetzen; Video-ID in config.js (vslVideo). -->
@@ -61,76 +60,34 @@
     <section class="section playbook-v2" id="playbook" aria-labelledby="pb-title">
       <div class="container">
         <div class="section-head scroll-fade">
-          <h2 class="h2" id="pb-title">Was in deinem<br><span class="text-gradient">Playbook</span> steckt</h2>
+          <h2 class="h2" id="pb-title">Alles in deinem <span class="text-gradient">24-Seiten-Playbook</span> drin</h2>
         </div>
-        <ul class="value-cards value-cards-row scroll-fade">
-          <li class="value-card"><span class="vc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><div><h3 class="vc-title">Wie SNOCKS Meta schl&auml;gt</h3><p>Die Hebel, die Influencer Marketing bei SNOCKS zum profitabelsten Neukundenkanal machen, mit Einblick in echte Unit Economics.</p></div></li>
-          <li class="value-card"><span class="vc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div><h3 class="vc-title">Was deine Brand liegen l&auml;sst</h3><p>Wir rechnen das Creator-Potenzial f&uuml;r deinen Shop durch: Welche Creator passen, welches Budget sinnvoll ist, welche Ergebnisse realistisch sein k&ouml;nnten.</p></div></li>
-          <li class="value-card"><span class="vc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><div><h3 class="vc-title">Dein n&auml;chster Wachstumsschritt</h3><p>Deine individuelle Influencer-Roadmap zeigt, wo du ansetzt, welche Hebel zuerst z&auml;hlen und welche teuren Umwege du dir sparen kannst.</p></div></li>
+        <ul class="pb-grid scroll-fade">
+          <li class="pb-card">
+            <p class="pb-no">Ab Seite 3</p>
+            <h3 class="pb-h">Wie SNOCKS Meta schl&auml;gt</h3>
+            <p class="pb-t">Echter ROAS, nCAC, Deckungsbeitrag und Retention Rate im direkten Vergleich. Dazu die Regeln, nach denen wir Creator buchen, nachbuchen und wie wir sie platzieren.</p>
+            <button type="button" class="pb-view js-open-form" aria-label="Playbook-Seite 5: Bei SNOCKS wird vor jeder Buchung gerechnet, mit Formel f&uuml;r den Maximalpreis &ndash; Playbook kostenlos erstellen lassen"><span class="sheet"><img src="assets/playbook/preview/s05.webp" alt="Playbook-Seite 5: Bei SNOCKS wird vor jeder Buchung gerechnet, mit Formel f&uuml;r den Maximalpreis" loading="lazy" width="1200" height="1698"></span></button>
+          </li>
+          <li class="pb-card">
+            <p class="pb-no">Ab Seite 15</p>
+            <h3 class="pb-h">Potenzialanalyse f&uuml;r deinen Shop</h3>
+            <p class="pb-t">Welche Creator-Nischen zu deinem Produkt passen, welches Budget sich f&uuml;r den Aufbau eignet und wie viel Potenzial wir f&uuml;r deine Brand sehen.</p>
+            <button type="button" class="pb-view js-open-form" aria-label="Playbook-Seite 16: Potenzialanalyse mit drei Szenarien, Werte zensiert &ndash; Playbook kostenlos erstellen lassen"><span class="sheet"><img src="assets/playbook/preview/s16.webp" alt="Playbook-Seite 16: Potenzialanalyse mit drei Szenarien, Werte zensiert" loading="lazy" width="1200" height="1698"></span></button>
+          </li>
+          <li class="pb-card">
+            <p class="pb-no">Ab Seite 20</p>
+            <h3 class="pb-h">Roadmap: Vom Test zum gro&szlig;en Kanal</h3>
+            <p class="pb-t">Dein konkreter 3-Schritte-Plan: Womit du loslegst, ab wann du erfolgreiche Koops erkennst und den Spend erh&ouml;hen solltest.</p>
+            <button type="button" class="pb-view js-open-form" aria-label="Playbook-Seite 20: Roadmap mit drei Phasen &ndash; Playbook kostenlos erstellen lassen"><span class="sheet"><img src="assets/playbook/preview/s20.webp" alt="Playbook-Seite 20: Roadmap mit drei Phasen" loading="lazy" width="1200" height="1698"></span></button>
+          </li>
         </ul>
-
-        <div class="pv scroll-fade">
-          <div class="pv-track" id="pv-track" tabindex="0" role="region" aria-label="Vorschau aus dem Playbook, mit Pfeiltasten bl&auml;ttern">
-            <figure class="pv-item">
-              <button type="button" class="pv-page js-open-form" aria-label="Cover des Influencer-Performance-Playbooks 2027 &ndash; Playbook kostenlos erstellen lassen">
-                <img src="assets/playbook/preview/s01-cover.webp" alt="Cover des Influencer-Performance-Playbooks 2027" loading="lazy" width="707" height="1000">
-                <span class="pv-free">Kostenlos</span><span class="pv-info"><b>Influencer-Performance-Playbook 2027</b><span>PDF mit 24 Seiten</span></span>
-              </button>
-              <figcaption>Seite 1</figcaption>
-            </figure>
-            <figure class="pv-item">
-              <button type="button" class="pv-page js-open-form" aria-label="Seite 2: Inhalt &ndash; Playbook kostenlos erstellen lassen">
-                <img src="assets/playbook/preview/s02.webp" alt="Seite 2: Inhalt" loading="lazy" width="707" height="1000">
-              </button>
-              <figcaption>Seite 2</figcaption>
-            </figure>
-            <figure class="pv-item">
-              <button type="button" class="pv-page js-open-form" aria-label="Seite 4: Creator-Kunde, Werte zensiert &ndash; Playbook kostenlos erstellen lassen">
-                <img src="assets/playbook/preview/s04.webp" alt="Seite 4: Creator-Kunde, Werte zensiert" loading="lazy" width="707" height="1000">
-              </button>
-              <figcaption>Seite 4</figcaption>
-            </figure>
-            <figure class="pv-item">
-              <button type="button" class="pv-page js-open-form" aria-label="Seite 6: Preise, Werte zensiert &ndash; Playbook kostenlos erstellen lassen">
-                <img src="assets/playbook/preview/s06.webp" alt="Seite 6: Preise, Werte zensiert" loading="lazy" width="707" height="1000">
-              </button>
-              <figcaption>Seite 6</figcaption>
-            </figure>
-            <figure class="pv-item">
-              <button type="button" class="pv-page js-open-form" aria-label="Seite 10: Format-Set, Werte zensiert &ndash; Playbook kostenlos erstellen lassen">
-                <img src="assets/playbook/preview/s10.webp" alt="Seite 10: Format-Set, Werte zensiert" loading="lazy" width="707" height="1000">
-              </button>
-              <figcaption>Seite 10</figcaption>
-            </figure>
-            <figure class="pv-item">
-              <button type="button" class="pv-page js-open-form" aria-label="Seite 12: Aus Erfahrung, Inhalte zensiert &ndash; Playbook kostenlos erstellen lassen">
-                <img src="assets/playbook/preview/s12.webp" alt="Seite 12: Aus Erfahrung, Inhalte zensiert" loading="lazy" width="707" height="1000">
-              </button>
-              <figcaption>Seite 12</figcaption>
-            </figure>
-            <figure class="pv-item">
-              <button type="button" class="pv-page js-open-form" aria-label="Seite 16: Potenzial der Beispiel-Brand, Werte zensiert &ndash; Playbook kostenlos erstellen lassen">
-                <img src="assets/playbook/preview/s16.webp" alt="Seite 16: Potenzial der Beispiel-Brand, Werte zensiert" loading="lazy" width="707" height="1000">
-              </button>
-              <figcaption>Seite 16</figcaption>
-            </figure>
-            <figure class="pv-item">
-              <button type="button" class="pv-page js-open-form" aria-label="Seite 18: Entscheidungen und Risiken der Beispiel-Brand, Inhalte zensiert &ndash; Playbook kostenlos erstellen lassen">
-                <img src="assets/playbook/preview/s18.webp" alt="Seite 18: Entscheidungen und Risiken der Beispiel-Brand, Inhalte zensiert" loading="lazy" width="707" height="1000">
-              </button>
-              <figcaption>Seite 18</figcaption>
-            </figure>
-            <figure class="pv-item">
-              <button type="button" class="pv-page pv-locked js-open-form" aria-label="Seite 20: vollst&auml;ndig zensiert &ndash; Playbook kostenlos erstellen lassen">
-                <img src="assets/playbook/preview/s20-locked.jpg" alt="Seite 20: vollst&auml;ndig zensiert" loading="lazy" width="707" height="1000">
-                <span class="pdf-lock"><span class="lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="lock-text">Playbook kostenlos erstellen lassen</span></span>
-              </button>
-              <figcaption>Seite 20</figcaption>
-            </figure>
-          </div>
-          <div class="carousel-controls">
-            <button type="button" class="c-btn" id="pv-prev" aria-label="Vorherige Seite" aria-controls="pv-track">&larr;</button>
-            <button type="button" class="c-btn" id="pv-next" aria-label="N&auml;chste Seite" aria-controls="pv-track">&rarr;</button>
+        <div class="pb-final scroll-fade">
+          <button type="button" class="pb-view pb-view-final js-open-form" aria-label="Playbook-Seite 17: Creator-Nischen, Inhalte zensiert &ndash; Playbook kostenlos erstellen lassen"><span class="sheet"><img src="assets/playbook/preview/s17-final.webp" alt="Playbook-Seite 17: Drei Nischen, mit denen deine Brand startet, Inhalte zensiert" loading="lazy" width="1200" height="1698"></span></button>
+          <div class="pb-final-text">
+            <h3 class="pb-final-h">Jetzt das Ganze f&uuml;r deine Brand.</h3>
+            <p class="pb-final-p">Wir rechnen deinen Shop durch und arbeiten deinen pers&ouml;nlichen Plan f&uuml;r Aufbau und Skalierung aus.</p>
+            <a href="#anfrage" class="btn btn-primary btn-lg js-open-form">Playbook kostenlos erstellen lassen <span aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
       </div>
