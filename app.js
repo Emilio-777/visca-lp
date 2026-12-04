@@ -50,10 +50,27 @@
   function balanceAll() {
     var wide = window.innerWidth >= 1024;
     $$('.logo-wall img').forEach(function (i) { balance(i, wide ? 2300 : 1500, wide ? 118 : 92, wide ? 44 : 34); });
+    $$('.proof-logos img').forEach(function (i) { balance(i, wide ? 1300 : 560, wide ? 96 : 66, wide ? 30 : 24); });
     $$('.case-logo').forEach(function (i) { balance(i, 3600, 190, 44); });
   }
   balanceAll();
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(balanceAll, 150); });
+
+  /* ---------- CTA-Text auf eine Zeile einpassen (Schrift verkleinern, bis er passt) ---------- */
+  function fitCtas() {
+    $$('.btn-cta').forEach(function (btn) {
+      var t = $('.btn-text', btn) || $('.btn-label', btn);
+      if (!t) return;
+      btn.style.fontSize = '';
+      if (!t.clientWidth) return;
+      var size = parseFloat(getComputedStyle(btn).fontSize);
+      while (t.scrollWidth > t.clientWidth + 0.5 && size > 10) { size -= 0.5; btn.style.fontSize = size + 'px'; }
+    });
+  }
+  window.fitCtas = fitCtas;
+  fitCtas();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCtas);
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { balanceAll(); fitCtas(); }, 150); });
 
   /* ---------- Hintergrund sperren, solange ein Pop-up offen ist (auch iOS) ---------- */
   var lockY = 0, locks = 0;
@@ -117,6 +134,7 @@
       lockScroll();
       fModal.showModal();
       fModal.scrollTop = 0;
+      fitCtas();
       if (!withVideo) focusForm(); else { var c = $('.form-modal-close', fModal); if (c) c.focus({ preventScroll: true }); }
     };
     fModal.addEventListener('close', function () {
@@ -346,6 +364,15 @@
       }, 80);
     }, { passive: true });
     tSetActive(0, false);
+  }
+
+  /* ---------- SNOCKS-Balkengrafik: baut sich beim ersten Sichtbarwerden einmal auf ---------- */
+  var chart = $('#snocks-chart');
+  if (chart) {
+    if (reduceMotion || !('IntersectionObserver' in window)) { chart.classList.add('is-in'); }
+    else {
+      new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { chart.classList.add('is-in'); o.disconnect(); } }, { threshold: 0.45 }).observe(chart);
+    }
   }
 
   /* ---------- Terminbuchung (Calendly) ---------- */
