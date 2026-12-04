@@ -1410,3 +1410,13 @@ b, strong { font-weight: 600; }
 /* v42: Vorschaubild minimal kleiner */
 .hero-v2 .hero-visual img { width: min(200px, 54vw); }
 @media (min-width: 768px) { .hero-v2 .hero-visual img { width: 250px; } }
+
+/* v43: System-Zeile (normal) naeher an die Headline ruecken */
+.hero-v2 .h1 .h1-sub:not(.hl-hi) { margin-top: -.02em; line-height: 1.08; }
+.hero-v2 .h1 .h1-main .hl-hi { line-height: 1; }
+@media (min-width: 768px) { .hero-v2 .h1 .h1-sub:not(.hl-hi) { margin-top: 0; } }
+
+/* v44: Mini-Badge "2027" am Vorschaubild (bewusst dezent) */
+.hero-v2 .hero-visual { --pvw: min(200px, 54vw); }
+@media (min-width: 768px) { .hero-v2 .hero-visual { --pvw: 250px; } }
+.hero-v2 .pv-badge { position: absolute; z-index: 2; top: 4px; left: calc(50% + var(--pvw) / 2 - 22px); transform: rotate(7deg); padding: 2px 6px; border-radius: 5px; font-size: 9px; font-weight: 600; letter-spacing: .08em; line-height: 1.3; color: rgba(255, 255, 255, .8); background: rgba(20, 28, 56, .72); border: 1px solid rgba(255, 255, 255, .22); box-shadow: 0 3px 8px rgba(0, 0, 0, .35); pointer-events: none; }
