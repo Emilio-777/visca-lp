@@ -1344,3 +1344,61 @@ b, strong { font-weight: 600; }
 @media (min-width: 768px) { .hero-v2 .hero-visual { margin-bottom: -48px; } .hero-v2 .hero-visual img { width: 250px; } }
 .hero-v2 .h1 { position: relative; z-index: 2; }
 .cbars > .cbar-tip-start small { display: block; margin-top: 1px; font-size: 10px; line-height: 1.2; color: var(--blue-400); }
+
+/* v36: Headline und Beschreibung mit sinnvollen Umbruechen */
+.hero-v2 .h1 { max-width: none; }
+.hero-v2 .h1-main { display: block; text-wrap: balance; }
+.hero-v2 .h1-sub { display: block; margin-top: .3em; font-size: .6em; font-weight: 400; line-height: 1.2; letter-spacing: -.01em; color: rgba(255, 255, 255, .78); }
+.hero-v2 .br-m { display: none; }
+@media (max-width: 767px) { .hero-v2 .br-m { display: inline; } .hero-v2 .h1 .hl-hi { white-space: nowrap; } }
+.hero-v2 .lead { max-width: 34em; margin-left: auto; margin-right: auto; font-size: 15px; line-height: 1.5; }
+.hero-v2 .lead-a, .hero-v2 .lead-b { display: block; text-wrap: balance; }
+.hero-v2 .lead-b { margin-top: 2px; }
+@media (min-width: 768px) { .hero-v2 .lead { font-size: 18px; line-height: 1.45; } }
+.hero-v2 .lead b { white-space: nowrap; } .hero-v2 .lead-a, .hero-v2 .lead-b { text-wrap: pretty; }
+
+/* v37: Einstieg - Typografie, Umbrueche, Abstaende (mobil zuerst) */
+.hero-v2 { --h1: 30px; --hi: 32px; --sub: 28px; }
+@media (max-width: 374px) { .hero-v2 { --h1: 28px; --hi: 30px; --sub: 26px; } }
+@media (min-width: 414px) { .hero-v2 { --h1: 32px; --hi: 34px; --sub: 30px; } }
+@media (min-width: 480px) { .hero-v2 { --h1: 34px; --hi: 36px; --sub: 32px; } }
+@media (min-width: 768px) { .hero-v2 { --h1: 44px; --hi: 50px; --sub: 40px; } }
+@media (min-width: 1024px) { .hero-v2 { --h1: 56px; --hi: 64px; --sub: 50px; } }
+@media (max-width: 767px) { .hero-v2 .container.hero-center { padding-left: 16px; padding-right: 16px; max-width: none; } }
+.hero-v2 .h1 { max-width: none; font-size: var(--h1); font-weight: 500; line-height: 1.12; letter-spacing: -.035em; text-align: center; color: #fff; margin-bottom: 16px; text-wrap: wrap; }
+.hero-v2 .h1-main { display: block; text-wrap: wrap; }
+.hero-v2 .h1 .hl-hi { font-size: var(--hi); line-height: 1.1; white-space: normal; padding: 0 .05em; }
+.hero-v2 .h1-sub { display: block; margin-top: .22em; font-size: var(--sub); font-weight: 500; line-height: 1.12; letter-spacing: -.035em; color: #fff; }
+.hero-v2 .br-m { display: inline; }
+@media (min-width: 768px) {
+  .hero-v2 .br-m { display: none; }
+  .hero-v2 .h1 .hl-hi { white-space: nowrap; }
+  .hero-v2 .h1-main { text-wrap: balance; }
+  .hero-v2 .h1-sub { margin-top: .18em; }
+}
+.hero-v2 .lead { max-width: none; font-size: 16px; line-height: 24px; color: rgba(255, 255, 255, .88); text-align: center; text-wrap: pretty; }
+.hero-v2 .lead b { white-space: nowrap; }
+@media (min-width: 768px) { .hero-v2 .lead { max-width: 38em; font-size: 18px; line-height: 1.5; } }
+.hero-v2 .hero-visual { margin-bottom: 8px; }
+.hero-v2 .hero-visual img { width: min(200px, 52vw); }
+@media (min-width: 768px) { .hero-v2 .hero-visual img { width: 240px; } }
+.hero-v2 .h1 { z-index: auto; }
+.btn.btn-cta, #submit-btn.btn-cta { gap: 12px; }
+.btn-cta .btn-text, .btn-cta .btn-label { padding-right: 2px; }
+
+/* v38: neue Headline (mobil vier Zeilen) und schmalerer Beschreibungstext */
+@media (max-width: 767px) { .hero-v2 { --h1: clamp(26px, 7.4vw, 34px); --hi: calc(var(--h1) * 1.07); --sub: calc(var(--h1) * .93); } }
+.hero-v2 .h1 .hl-hi { white-space: nowrap; }
+.hero-v2 .lead { max-width: min(315px, calc(100vw - 40px)); margin-left: auto; margin-right: auto; }
+@media (min-width: 768px) { .hero-v2 .lead { max-width: 540px; } }
+
+/* v39: System-Zeile als gleichwertiger Teil der Headline (Serif groesser, enger) */
+.hero-v2 .h1 .h1-sub.hl-hi { font-size: calc(var(--h1) * 1.28); line-height: 1.02; margin-top: .06em; padding: 0 .05em .08em; }
+@media (min-width: 768px) { .hero-v2 .h1 .h1-sub.hl-hi { font-size: calc(var(--h1) * 1.2); margin-top: .04em; } }
+.hero-v2 .h1-main { line-height: 1.1; }
+
+/* v40: Vorschaubild wieder groesser/sichtbarer, Kurve dahinter dezenter als das Bild */
+.hero-v2 .hero-visual { margin-bottom: -18px; }
+.hero-v2 .hero-visual img { width: min(260px, 66vw); -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 99%); mask-image: linear-gradient(180deg, #000 72%, transparent 99%); }
+.hero-v2 .hero-curve { opacity: .26; }
+@media (min-width: 768px) { .hero-v2 .hero-visual { margin-bottom: -26px; } .hero-v2 .hero-visual img { width: 310px; } }
