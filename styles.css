@@ -1337,3 +1337,10 @@ b, strong { font-weight: 600; }
 .cbars > .cbar-tip-start { padding: 4px 9px 5px; border-radius: 8px; }
 .cbars > .cbar-tip-start b { font-size: 12px; font-weight: 600; line-height: 1.2; }
 .cbars > .cbar-tip-start::after { left: 10px; }
+
+/* v35: kuerzerer Einstieg - kleineres Vorschaubild, unten verlaufend hinter der Headline */
+.hero-v2 .hero-visual { margin-bottom: -34px; }
+.hero-v2 .hero-visual img { width: min(210px, 56vw); -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 96%); mask-image: linear-gradient(180deg, #000 55%, transparent 96%); filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .4)); }
+@media (min-width: 768px) { .hero-v2 .hero-visual { margin-bottom: -48px; } .hero-v2 .hero-visual img { width: 250px; } }
+.hero-v2 .h1 { position: relative; z-index: 2; }
+.cbars > .cbar-tip-start small { display: block; margin-top: 1px; font-size: 10px; line-height: 1.2; color: var(--blue-400); }
