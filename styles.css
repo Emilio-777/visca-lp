@@ -1402,3 +1402,11 @@ b, strong { font-weight: 600; }
 .hero-v2 .hero-visual img { width: min(260px, 66vw); -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 99%); mask-image: linear-gradient(180deg, #000 72%, transparent 99%); }
 .hero-v2 .hero-curve { opacity: .26; }
 @media (min-width: 768px) { .hero-v2 .hero-visual { margin-bottom: -26px; } .hero-v2 .hero-visual img { width: 310px; } }
+
+/* v41: Vorschaubild etwas kleiner, damit der Videoanfang im ersten Blick sichtbar ist */
+.hero-v2 .hero-visual img { width: min(220px, 58vw); }
+@media (min-width: 768px) { .hero-v2 .hero-visual img { width: 270px; } }
+
+/* v42: Vorschaubild minimal kleiner */
+.hero-v2 .hero-visual img { width: min(200px, 54vw); }
+@media (min-width: 768px) { .hero-v2 .hero-visual img { width: 250px; } }
