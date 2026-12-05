@@ -1441,3 +1441,9 @@ b, strong { font-weight: 600; }
 .hero-v2 .hero-visual { --pvw: min(250px, 66vw); }
 .hero-v2 .hero-visual img { width: var(--pvw); }
 @media (min-width: 768px) { .hero-v2 .hero-visual { --pvw: 360px; } }
+
+/* v49: Story freigestellt (ohne Hintergrund), kleiner */
+.chart-story { top: -46px; width: 64px; border-radius: 0; box-shadow: none; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .6)) drop-shadow(0 0 14px rgba(59, 130, 246, .22)); }
+@media (min-width: 640px) { .chart-story { top: -50px; width: 76px; border-radius: 0; } }
+.chart-story { top: -30px; }
+@media (min-width: 640px) { .chart-story { top: -32px; } }
