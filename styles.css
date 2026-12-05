@@ -1447,3 +1447,35 @@ b, strong { font-weight: 600; }
 @media (min-width: 640px) { .chart-story { top: -50px; width: 76px; border-radius: 0; } }
 .chart-story { top: -30px; }
 @media (min-width: 640px) { .chart-story { top: -32px; } }
+
+/* v50: Formularabschnitt und Pop-up - klare Prioritaet, gemeinsamer Ablaufblock */
+.form-qual { margin: 10px 0 0; font-size: 14px; font-weight: 400; line-height: 1.4; color: rgba(255, 255, 255, .66); text-align: center; }
+.form-card .form-subline { margin: 0 0 4px; font-size: 14px; font-weight: 400; line-height: 1.4; color: rgba(255, 255, 255, .66); }
+.form-home .form-title, .form-home .form-subline, .form-home .form-card-peek { display: none; }
+.modal-form .form-card-peek { margin: 2px 0 6px; }
+.modal-form .form-card-peek img { width: min(170px, 50%); }
+.modal-form .form-card .form-title { margin-bottom: 4px; }
+.flow { list-style: none; margin: 18px 0 22px; padding: 0; display: grid; gap: 14px; text-align: left; }
+.flow li { position: relative; display: flex; align-items: flex-start; gap: 12px; }
+.flow li:not(:last-child)::before { content: ""; position: absolute; left: 11px; top: 26px; bottom: -12px; width: 1px; background: rgba(96, 165, 250, .28); }
+.flow-no { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 600; color: var(--blue-400); background: rgba(59, 130, 246, .1); border: 1px solid rgba(59, 130, 246, .32); }
+.flow b { font-weight: 500; font-size: 15px; line-height: 22px; color: #fff; }
+.flow-t { margin-left: 6px; font-size: 13px; color: var(--blue-400); }
+.flow p { margin: 3px 0 0; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, .66); }
+.form-card.is-thanks .flow { display: none; }
+
+/* v51: Story minimal groesser und etwas hoeher, Start-Box minimal groesser und hoeher */
+.chart-story { top: -40px; width: 68px; }
+.cbars > .cbar-tip-start { bottom: 48px; padding: 5px 10px 6px; }
+.cbars > .cbar-tip-start b { font-size: 13px; }
+.cbars > .cbar-tip-start small { font-size: 10.5px; }
+.cbars > .cbar-tip-start::after { height: calc(48px - var(--ph) * .04 - 2px); }
+@media (min-width: 640px) { .chart-story { top: -44px; width: 80px; } .cbars > .cbar-tip-start { bottom: 58px; } .cbars > .cbar-tip-start::after { height: calc(58px - var(--ph) * .04 - 2px); } }
+
+/* v52: Pop-up: Ueberschrift, Unterzeile, dann Vorschaubild */
+.modal-form .form-card-peek { margin: 10px 0 2px; }
+.modal-form .form-card .form-subline { margin-bottom: 0; }
+
+/* v53: "Ab Seite X" in den Playbook-Cards wie die Subheadline "Trusted by" */
+.pb-no { font-size: 12px; font-weight: 500; letter-spacing: .25em; text-transform: uppercase; color: rgba(147, 197, 253, .98); }
+.pb-card .pb-no { font-size: 12px; font-weight: 500; line-height: normal; letter-spacing: .25em; text-transform: uppercase; color: rgba(147, 197, 253, .98); }
