@@ -1420,3 +1420,24 @@ b, strong { font-weight: 600; }
 .hero-v2 .hero-visual { --pvw: min(200px, 54vw); }
 @media (min-width: 768px) { .hero-v2 .hero-visual { --pvw: 250px; } }
 .hero-v2 .pv-badge { position: absolute; z-index: 2; top: 4px; left: calc(50% + var(--pvw) / 2 - 22px); transform: rotate(7deg); padding: 2px 6px; border-radius: 5px; font-size: 9px; font-weight: 600; letter-spacing: .08em; line-height: 1.3; color: rgba(255, 255, 255, .8); background: rgba(20, 28, 56, .72); border: 1px solid rgba(255, 255, 255, .22); box-shadow: 0 3px 8px rgba(0, 0, 0, .35); pointer-events: none; }
+
+/* v45: Instagram-Story im SNOCKS-Case, Start-Box nach unten an den Startbalken */
+.cbars > .cbar-tip-start { top: auto; bottom: 38px; }
+.cbars > .cbar-tip-start::after { top: 100%; height: calc(38px - var(--ph) * .04 - 2px); }
+.chart-story { position: absolute; z-index: 1; left: 0; top: -66px; width: 88px; height: auto; border-radius: 11px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 14px 26px -8px rgba(0, 0, 0, .75), 0 6px 22px -10px rgba(59, 130, 246, .4); transition: opacity .7s ease .2s, transform .7s ease .2s; }
+.js .chart:not(.is-in) .chart-story { opacity: 0; transform: translateY(8px); }
+@media (min-width: 640px) { .cbars > .cbar-tip-start { bottom: 46px; } .cbars > .cbar-tip-start::after { height: calc(46px - var(--ph) * .04 - 2px); } .chart-story { top: -70px; width: 96px; border-radius: 13px; } }
+@media (prefers-reduced-motion: reduce) { .chart-story { transition: none; } .js .chart:not(.is-in) .chart-story { opacity: 1; transform: none; } }
+
+/* v46: neues Vorschaubild nicht mehr unten ausblenden (nichts abschneiden) */
+.hero-v2 .hero-visual img { -webkit-mask-image: none; mask-image: none; }
+.hero-v2 .hero-visual { margin-bottom: 0; }
+
+/* v47: Infoboxen ueberdecken das neue Vorschaubild nicht mehr */
+.form-section .pv-info { margin-top: -6px; }
+.modal-form .form-card-peek .pv-info { margin-top: -6px; }
+
+/* v48: neues, breiteres Vorschaubild (Seitenverhaeltnis 2000:1234) - Breiten angepasst */
+.hero-v2 .hero-visual { --pvw: min(250px, 66vw); }
+.hero-v2 .hero-visual img { width: var(--pvw); }
+@media (min-width: 768px) { .hero-v2 .hero-visual { --pvw: 360px; } }
