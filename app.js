@@ -135,7 +135,7 @@
       fModal.showModal();
       fModal.scrollTop = 0;
       fitCtas();
-      if (!withVideo) focusForm(); else { var c = $('.form-modal-close', fModal); if (c) c.focus({ preventScroll: true }); }
+      var c = $('.form-modal-close', fModal); if (c) c.focus({ preventScroll: true }); /* kein Auto-Fokus ins Eingabefeld: die Tastatur soll nicht von selbst aufgehen */
     };
     fModal.addEventListener('close', function () {
       vslSlot.innerHTML = ''; vslSlot.hidden = true;
@@ -367,13 +367,12 @@
   }
 
   /* ---------- SNOCKS-Balkengrafik: baut sich beim ersten Sichtbarwerden einmal auf ---------- */
-  var chart = $('#snocks-chart');
-  if (chart) {
+  $$('.chart').forEach(function (chart) {
     if (reduceMotion || !('IntersectionObserver' in window)) { chart.classList.add('is-in'); }
     else {
       new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { chart.classList.add('is-in'); o.disconnect(); } }, { threshold: 0.45 }).observe(chart);
     }
-  }
+  });
 
   /* ---------- Terminbuchung (Calendly) ---------- */
   var calWrap = $('#calendly-wrap');

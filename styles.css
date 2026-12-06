@@ -1479,3 +1479,30 @@ b, strong { font-weight: 600; }
 /* v53: "Ab Seite X" in den Playbook-Cards wie die Subheadline "Trusted by" */
 .pb-no { font-size: 12px; font-weight: 500; letter-spacing: .25em; text-transform: uppercase; color: rgba(147, 197, 253, .98); }
 .pb-card .pb-no { font-size: 12px; font-weight: 500; line-height: normal; letter-spacing: .25em; text-transform: uppercase; color: rgba(147, 197, 253, .98); }
+
+/* v54: zweite Case Study (Zahnheld), Story/Start-Box feiner, Pop-up-Glow */
+.proof-card + .proof-card { margin-top: 18px; }
+.chart-story { top: -56px; }
+.cbars > .cbar-tip-start { bottom: 56px; padding: 6px 11px 7px; }
+.cbars > .cbar-tip-start b { font-size: 14px; }
+.cbars > .cbar-tip-start small { font-size: 11px; }
+.cbars > .cbar-tip-start::after { height: calc(56px - var(--ph) * .04 - 2px); }
+@media (min-width: 640px) { .chart-story { top: -58px; } .cbars > .cbar-tip-start { bottom: 66px; } .cbars > .cbar-tip-start::after { height: calc(66px - var(--ph) * .04 - 2px); } }
+.modal-form .form-card-peek { position: relative; isolation: isolate; }
+.modal-form .form-card-peek::before { content: ""; position: absolute; z-index: -1; inset: -14px -12%; background: radial-gradient(ellipse at 50% 55%, rgba(96, 165, 250, .5), rgba(139, 92, 246, .26) 48%, transparent 72%); filter: blur(14px); pointer-events: none; }
+.modal-form .form-card-peek img { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .5)) drop-shadow(0 0 16px rgba(96, 165, 250, .35)); }
+
+/* v55: Sterne in der Microcopy, laengere Schritt-3-Beschriftung auf Brand-Check-/Dankeseite */
+.hero-v2 .micro-copy { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.micro-copy .stars { display: inline-flex; gap: 2px; flex: none; }
+.micro-copy .stars svg { width: 13px; height: 13px; fill: #fbbf24; display: block; }
+.page-steps .step[data-step="3"] { white-space: normal; text-align: left; line-height: 1.2; height: auto; min-height: 28px; padding-top: 3px; padding-bottom: 3px; }
+.page-steps .step-col:last-child { flex: 1 1 0; min-width: 0; }
+.hero-v2 .micro-row .micro-copy { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; }
+.hero-v2 .micro-row .micro-copy .stars { display: inline-flex; flex-direction: row; }
+
+/* v56: Sterne in Gruen (Referenzbild) */
+.micro-copy .stars svg { fill: #5cb27f; }
+
+/* v57: Badge buendig oben rechts am Vorschaubild */
+.hero-v2 .pv-badge { top: 2px; left: calc(50% + var(--pvw) / 2 - 44px); }
