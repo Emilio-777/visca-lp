@@ -11,13 +11,8 @@
 const { brevo, listId } = require('./_lib/brevo');
 const { readBody, guard } = require('./_lib/http');
 
-// ================= Qualifizierungsregel (hier anpassen) =================
-// Nicht qualifiziert, wenn das monatliche Budget ODER das geplante Budget "Unter 5.000 €" ist.
-// Der Kontakt wird trotzdem in Brevo gespeichert.
-function isQualified(budget, plannedBudget) {
-  return budget !== 'Unter 5.000 €' && plannedBudget !== 'Unter 5.000 €';
-}
-// ========================================================================
+// Keine automatische Aussortierung: jede gueltige Budgetauswahl fuehrt zur Terminbuchung (Brand-Check).
+function isQualified() { return true; }
 
 // Namen der Namensfelder im Brevo-Konto. Dieses Konto nutzt die deutschen Standardfelder VORNAME / NACHNAME.
 // Bei einem Konto mit englischen Standardfeldern hier 'FIRSTNAME' / 'LASTNAME' eintragen.
@@ -25,15 +20,14 @@ const ATTR_FIRST = 'VORNAME';
 const ATTR_LAST = 'NACHNAME';
 
 const BUDGETS = [
-  'Noch keins',
+  'Noch kein laufender Spend',
   'Unter 5.000 €',
   '5.000 bis unter 10.000 €',
-  '10.000 bis unter 25.000 €',
-  '25.000 bis unter 50.000 €',
+  '10.000 bis unter 20.000 €',
+  '20.000 bis unter 50.000 €',
   '50.000 bis unter 100.000 €',
-  '100.000 € oder mehr',
+  'Ab 100.000 €',
 ];
-const PLANNED = BUDGETS.filter((b) => b !== 'Noch keins');
 
 function str(v, max) { return typeof v === 'string' ? v.trim().slice(0, max) : ''; }
 
@@ -49,7 +43,6 @@ function validate(body) {
   const name = str(body.name, 120);
   const email = str(body.email, 200).toLowerCase();
   const budget = str(body.budget, 60);
-  const planned = str(body.plannedBudget, 60);
   const shop = normalizeShop(str(body.shopUrl, 300));
 
   if (name.length < 2) errors.name = 'invalid';
@@ -62,14 +55,10 @@ function validate(body) {
   } catch (_) { /* ungueltig */ }
   if (!shopUrl) errors.shopUrl = 'invalid';
 
-  // Das Budget wird inzwischen bei der Calendly-Buchung abgefragt. Wird es mitgeschickt, muss es gueltig sein.
-  if (budget && !BUDGETS.includes(budget)) errors.budget = 'invalid';
-  if (budget === 'Noch keins') {
-    if (!PLANNED.includes(planned)) errors.plannedBudget = 'invalid';
-  }
-  const plannedBudget = budget === 'Noch keins' ? planned : '';
+  // Der monatliche Influencer-Spend ist Pflichtauswahl des Formulars.
+  if (!BUDGETS.includes(budget)) errors.budget = 'invalid';
 
-  return { errors, value: { name, email, budget, plannedBudget, shopUrl } };
+  return { errors, value: { name, email, budget, shopUrl } };
 }
 
 function splitName(name) {
@@ -89,7 +78,7 @@ module.exports = async function handler(req, res) {
   const { errors, value } = validate(body);
   if (Object.keys(errors).length) return res.status(400).json({ ok: false, error: 'validation', fields: errors });
 
-  const qualified = isQualified(value.budget, value.plannedBudget);
+  const qualified = isQualified();
   const { first, last } = splitName(value.name);
 
   const attributes = {
@@ -97,10 +86,9 @@ module.exports = async function handler(req, res) {
     SHOP_URL: value.shopUrl,
     STATUS: 'Lead',
   };
-  // Budget und Qualifizierung nur setzen, wenn ein Budget mitgeschickt wurde (das LP-Formular fragt es nicht mehr ab)
-  if (value.budget) { attributes.BUDGET = value.budget; attributes.QUALIFIED = qualified; }
+  attributes.BUDGET = value.budget;
+  attributes.QUALIFIED = qualified;
   if (last) attributes[ATTR_LAST] = last;
-  if (value.plannedBudget) attributes.BUDGET_GEPLANT = value.plannedBudget;
 
   // Schlaegt Brevo fehl, darf der Nutzer trotzdem weiter (Buchung). Der Fehler wird nur serverseitig protokolliert.
   try {

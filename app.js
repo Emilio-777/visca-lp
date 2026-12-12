@@ -1,4 +1,4 @@
-/* VISCA Influencer-Playbook – Seitenlogik fuer Landingpage, Terminbuchung und Dankeseite.
+/* VISCA Influencer-Growth-Analyse – Seitenlogik fuer Landingpage, Terminbuchung und Dankeseite.
    Jeder Block prueft selbst, ob seine Elemente auf der aktuellen Seite vorhanden sind. */
 (function () {
   'use strict';
@@ -50,7 +50,10 @@
   function balanceAll() {
     var wide = window.innerWidth >= 1024;
     $$('.logo-wall img').forEach(function (i) { balance(i, wide ? 2300 : 1500, wide ? 118 : 92, wide ? 44 : 34); });
-    $$('.proof-logos img').forEach(function (i) { balance(i, wide ? 1300 : 560, wide ? 96 : 66, wide ? 30 : 24); });
+    $$('.proof-logos img').forEach(function (i) {
+      var hk = i.classList.contains('logo-hk'), kp = i.classList.contains('logo-keep');
+      balance(i, wide ? 900 : 460, hk ? (wide ? 118 : 84) : (wide ? 80 : 60), kp ? (wide ? 34 : 28) : (wide ? 24 : 19));
+    });
     $$('.case-logo').forEach(function (i) { balance(i, 3600, 190, 44); });
   }
   balanceAll();
@@ -125,7 +128,7 @@
       fBody.appendChild(formCard);
       if (withVideo) {
         vslSlot.innerHTML = CFG.vslVideo
-          ? '<div class="video-frame">' + ytFrame(CFG.vslVideo, 'Influencer-Performance-Playbook 2027') + '</div>'
+          ? '<div class="video-frame">' + ytFrame(CFG.vslVideo, 'Kostenlose Influencer-Growth-Analyse') + '</div>'
           : '<div class="vsl-pending"><span class="play" aria-hidden="true"></span><p>Das Video folgt in K&uuml;rze.</p></div>';
         vslSlot.hidden = false;
       } else {
@@ -151,10 +154,10 @@
   /* ---------- Formular: Validierung und Versand ---------- */
   var form = $('#lead-form');
   if (form) {
-    var fields = { name: $('#f-name'), shop: $('#f-shop'), email: $('#f-email') };
+    var fields = { name: $('#f-name'), shop: $('#f-shop'), email: $('#f-email'), budget: $('#f-budget') };
     var alertBox = $('#form-alert'), submitBtn = $('#submit-btn'), touched = {};
     var btnText = $('.btn-label', submitBtn).textContent;
-    var errIds = { name: 'e-name', shop: 'e-shop', email: 'e-email' };
+    var errIds = { name: 'e-name', shop: 'e-shop', email: 'e-email', budget: 'e-budget' };
 
     var normalizeShop = function (v) {
       v = (v || '').trim().replace(/\s+/g, '');
@@ -170,6 +173,7 @@
     var rules = {
       name: function (v) { return v.trim().length >= 2 ? '' : 'Bitte gib deinen Namen an.'; },
       shop: function (v) { return !v.trim() ? 'Bitte gib die URL deines Online-Shops an.' : (validShop(v) ? '' : 'Bitte gib eine gültige Shop-Adresse an, z. B. deinebrand.de'); },
+      budget: function (v) { return v ? '' : 'Bitte wähle eine Option aus.'; },
       email: function (v) { return !v.trim() ? 'Bitte gib deine E-Mail-Adresse an.' : (/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim()) ? '' : 'Bitte gib eine gültige E-Mail-Adresse an.'); }
     };
     var check = function (key, show) {
@@ -184,6 +188,7 @@
     Object.keys(fields).forEach(function (k) {
       fields[k].addEventListener('blur', function () { if (fields[k].value.trim()) { touched[k] = true; check(k, true); } });
       fields[k].addEventListener('input', function () { if (touched[k]) check(k, true); });
+      fields[k].addEventListener('change', function () { touched[k] = true; check(k, true); });
     });
 
     var setLoading = function (on) {
@@ -229,11 +234,12 @@
         name: fields.name.value.trim(),
         shopUrl: normalizeShop(fields.shop.value),
         email: fields.email.value.trim(),
+        budget: fields.budget.value,
         company: $('#f-company').value
       };
       setLoading(true);
       send(payload).then(function (res) {
-        saveLead({ name: payload.name, email: payload.email, shopUrl: payload.shopUrl, test: !!(res && res.test) });
+        saveLead({ name: payload.name, email: payload.email, shopUrl: payload.shopUrl, budget: payload.budget, test: !!(res && res.test) });
         window.location.href = BOOKING_PAGE;
       }).catch(function (err) {
         setLoading(false);
@@ -244,32 +250,10 @@
     });
   }
 
-  /* ---------- Playbook-Vorschau: swipebar, Pfeile und Tastatur ---------- */
-  var pv = $('#pv-track');
-  if (pv) {
-    var pvPrev = $('#pv-prev'), pvNext = $('#pv-next');
-    var pvStep = function () { var it = $('.pv-item', pv); return it ? it.getBoundingClientRect().width + 16 : 240; };
-    var pvUpdate = function () {
-      pvPrev.disabled = pv.scrollLeft <= 2;
-      pvNext.disabled = pv.scrollLeft >= pv.scrollWidth - pv.clientWidth - 2;
-    };
-    var pvGo = function (dir) { pv.scrollBy({ left: dir * pvStep(), behavior: reduceMotion ? 'auto' : 'smooth' }); };
-    pvPrev.addEventListener('click', function () { pvGo(-1); });
-    pvNext.addEventListener('click', function () { pvGo(1); });
-    pv.addEventListener('keydown', function (e) {
-      if (e.target !== pv) return;
-      if (e.key === 'ArrowRight') { e.preventDefault(); pvGo(1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); pvGo(-1); }
-    });
-    var pt; pv.addEventListener('scroll', function () { clearTimeout(pt); pt = setTimeout(pvUpdate, 60); }, { passive: true });
-    window.addEventListener('resize', pvUpdate);
-    pvUpdate();
-  }
-
   /* ---------- Sticky-CTA (mobil): ab dem ersten Abschnitt nach dem Hero, nicht beim Formular ---------- */
   var sticky = $('#sticky-cta');
   if (sticky) {
-    var startSec = $('#playbook'), formSec = $('.form-section'), footer = $('.site-footer');
+    var startSec = $('#analyse'), formSec = $('.form-section'), footer = $('.site-footer');
     var reached = false, formVisible = false, footVisible = false;
     var upd = function () {
       var show = reached && !formVisible && !footVisible;
@@ -366,12 +350,85 @@
     tSetActive(0, false);
   }
 
-  /* ---------- SNOCKS-Balkengrafik: baut sich beim ersten Sichtbarwerden einmal auf ---------- */
-  $$('.chart').forEach(function (chart) {
-    if (reduceMotion || !('IntersectionObserver' in window)) { chart.classList.add('is-in'); }
+  /* ---------- Grafiken (Case-Balken, Problem- und Card-Grafiken): spielen beim ersten Sichtbarwerden einmal ab ---------- */
+  $$('.chart, .viz, .case-mini').forEach(function (el) {
+    if (reduceMotion || !('IntersectionObserver' in window)) { el.classList.add('is-in'); }
     else {
-      new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { chart.classList.add('is-in'); o.disconnect(); } }, { threshold: 0.45 }).observe(chart);
+      new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { el.classList.add('is-in'); o.disconnect(); } }, { threshold: el.classList.contains('chart') ? 0.45 : 0.3 }).observe(el);
     }
+  });
+
+  /* ---------- Scroll-Video: 9:16-Flaeche waechst beim Scrollen bis zum Vollbild und schrumpft wieder ---------- */
+  (function () {
+    var track = $('.sv-track'), frame = $('#sv-frame'), vid = $('#sv-video');
+    if (!track || !frame) return;
+    var SV = CFG.scrollVideo || {};
+    var ph = $('#sv-ph'), bPause = $('#sv-pause'), bMute = $('#sv-mute');
+    var hasVideo = !!SV.src;
+    if (hasVideo) {
+      vid.poster = SV.poster || '';
+      vid.src = SV.src; vid.hidden = false; vid.preload = 'metadata';
+      if (ph) ph.hidden = true;
+      bPause.disabled = false; bMute.disabled = false;
+    } else {
+      bPause.title = bMute.title = 'Das Video folgt in Kürze.';
+    }
+    var userPaused = false, inView = false;
+    var setPause = function () { bPause.setAttribute('aria-pressed', vid.paused ? 'true' : 'false'); bPause.setAttribute('aria-label', vid.paused ? 'Video abspielen' : 'Video pausieren'); };
+    var setMute = function () { bMute.setAttribute('aria-pressed', vid.muted ? 'true' : 'false'); bMute.setAttribute('aria-label', vid.muted ? 'Ton einschalten' : 'Ton ausschalten'); };
+    bPause.addEventListener('click', function () {
+      if (!hasVideo) return;
+      if (vid.paused) { userPaused = false; vid.play().catch(function () {}); } else { userPaused = true; vid.pause(); }
+      setPause();
+    });
+    bMute.addEventListener('click', function () { if (!hasVideo) return; vid.muted = !vid.muted; setMute(); });
+    if (hasVideo && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        inView = e[0].isIntersecting;
+        if (inView && !userPaused) vid.play().then(setPause, function () { setPause(); });
+        else if (!inView) { vid.pause(); setPause(); }
+      }, { threshold: 0.15 }).observe(frame);
+    }
+    if (reduceMotion) return;
+    var ticking = false;
+    var ease = function (x) { return x * x * (3 - 2 * x); };
+    var update = function () {
+      ticking = false;
+      var r = track.getBoundingClientRect(), vh = window.innerHeight;
+      var span = r.height - vh;
+      var t = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+      var p = ease(Math.min(1, Math.max(0, (0.5 - Math.abs(t - 0.5)) / 0.3)));
+      frame.style.setProperty('--p', p.toFixed(4));
+      document.body.classList.toggle('sv-full', p > 0.55);
+    };
+    var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+    update();
+  })();
+
+  /* ---------- Case-Boxen: am Desktop gleich hoch ---------- */
+  (function () {
+    var boxes = $$('.case-box');
+    if (!boxes.length) return;
+    function eq() {
+      boxes.forEach(function (b) { b.style.minHeight = ''; });
+      if (window.innerWidth < 900) return;
+      var m = 0;
+      boxes.forEach(function (b) { m = Math.max(m, b.offsetHeight); });
+      boxes.forEach(function (b) { b.style.minHeight = m + 'px'; });
+    }
+    eq();
+    window.addEventListener('resize', eq);
+    window.addEventListener('load', eq);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(eq);
+  })();
+  /* ---------- FAQ: hoechstens eine Antwort gleichzeitig offen (auch ohne name-Attribut-Support) ---------- */
+  $$('.faq-item').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (!d.open) return;
+      $$('.faq-item').forEach(function (o) { if (o !== d) o.open = false; });
+    });
   });
 
   /* ---------- Terminbuchung (Calendly) ---------- */

@@ -7,7 +7,7 @@ Brand-Check (15 Minuten). Die Seite ist zuerst fuer Mobilgeraete gestaltet.
 ## Ablauf
 1. Das Formular (Name, Shop-URL, Business-E-Mail, Influencer-Budget pro Monat) sendet an `POST /api/lead`.
 2. `api/lead.js` prueft die Eingaben und speichert den Kontakt in Brevo (Liste aus `BREVO_LIST_ID`).
-   - Budget oder geplantes Budget "Unter 5.000 EUR": Kontakt wird gespeichert, die Seite zeigt einen Danke-Text.
+   - Alle Budgetstufen fuehren zur Terminbuchung (keine automatische Aussortierung); die Auswahl wird als BUDGET in Brevo gespeichert.
      Die Regel steht in der Funktion `isQualified` oben in `api/lead.js`.
    - Sonst zeigt die Seite den eingebetteten Calendly-Kalender (Name und E-Mail vorbefuellt).
 3. Meldet Calendly eine Buchung (`calendly.event_scheduled`), ruft die Seite `POST /api/booked` auf.

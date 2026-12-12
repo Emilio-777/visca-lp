@@ -5,7 +5,8 @@
  *   bookedEndpoint – Funktion, die nach einer Calendly-Buchung den Status setzt (api/booked.js).
  *   bookingPage    – Seite mit der Terminbuchung, auf die nach dem Formular weitergeleitet wird.
  *   thanksPage     – Dankeseite nach einer echten Buchung.
- *   vslVideo       – YouTube-ID des Mini-VSL. Solange leer, zeigt das Pop-up "Das Video folgt in Kuerze."
+ *   vslVideo       – (alt) YouTube-ID des frueheren Mini-VSL, wird nicht mehr genutzt.
+ *   scrollVideo    – 9:16-Video der Scroll-Sektion: { src: "assets/video/xyz.mp4", poster: "assets/video/xyz.jpg" }. Solange src leer ist, steht dort ein Platzhalter.
  *
  * TESTMODUS: Nur auf localhost/127.0.0.1 ohne API-Server wird ein erfolgreicher Versand simuliert.
  * Mit ?fail=1 in der URL laesst sich der Fehlerfall pruefen.
@@ -16,6 +17,7 @@ window.VISCA_CONFIG = {
   bookingPage: "brand-check.html",
   thanksPage: "danke.html",
   vslVideo: "",
+  scrollVideo: { src: "", poster: "" },
   calendlyUrl: "https://calendly.com/jannik-viscamarketing/30min",
   privacyUrl: "https://viscamarketing.com/rechtliches",
   localTestMode: true
