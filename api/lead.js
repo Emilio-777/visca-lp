@@ -22,11 +22,10 @@ const ATTR_LAST = 'NACHNAME';
 const BUDGETS = [
   'Noch kein laufender Spend',
   'Unter 5.000 €',
-  '5.000 bis unter 10.000 €',
-  '10.000 bis unter 20.000 €',
-  '20.000 bis unter 50.000 €',
-  '50.000 bis unter 100.000 €',
-  'Ab 100.000 €',
+  '5.000 bis unter 20.000 €',
+  '20.000 bis unter 60.000 €',
+  '60.000 bis unter 100.000 €',
+  'Über 100.000 €',
 ];
 
 function str(v, max) { return typeof v === 'string' ? v.trim().slice(0, max) : ''; }
